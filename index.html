@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>WARGA_NET</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
   <meta name="theme-color" content="#0d1117">
   <style>
     * {
@@ -44,6 +46,25 @@
       animation: spin 0.8s linear infinite;
       margin-bottom: 14px;
     }
+    .loader-logo {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      margin-bottom: 16px;
+      border-radius: 20px;
+      filter: drop-shadow(0 0 18px rgba(0, 255, 170, 0.35));
+      animation: pulseLogo 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseLogo {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 12px rgba(0, 255, 170, 0.25));
+      }
+      50% {
+        transform: scale(1.06);
+        filter: drop-shadow(0 0 24px rgba(0, 255, 170, 0.55));
+      }
+    }
     .loader-text {
       color: #e2e8f0;
       font-size: 15px;
@@ -70,7 +91,8 @@
 
   <!-- Loading Overlay -->
   <div id="loader">
-    <div class="spinner"></div>
+    <img src="logo.png" alt="WARGA_NET" class="loader-logo" onerror="this.style.display='none'; document.getElementById('fallbackSpinner').style.display='block';">
+    <div id="fallbackSpinner" class="spinner" style="display: none;"></div>
     <div class="loader-text">WARGA_NET</div>
     <div class="loader-sub">Memuat portal warga...</div>
   </div>
