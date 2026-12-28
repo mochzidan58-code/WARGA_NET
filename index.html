@@ -1,377 +1,44 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WARGA_NET - Sistem Informasi RT/RW</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>WARGA_NET</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      background-color: #0d1117;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
-    iframe {
-      border: none;
-      width: 100vw;
-      height: 100vh;
-      display: block;
-    }
-    /* Loading Screen Berlogo */
-    #loader-overlay {
-      position: fixed;
-      inset: 0;
-      background: #0d1117;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
-    }
-    #loader-overlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-    }
+<meta name="theme-color" content="#0d1117">
+<style>
+* {
+@@ -44,6 +46,25 @@
+animation: spin 0.8s linear infinite;
+margin-bottom: 14px;
+}
     .loader-logo {
-      width: 110px;
-      height: 110px;
+      width: 96px;
+      height: 96px;
       object-fit: contain;
-      animation: pulseGlow 1.8s infinite ease-in-out;
-    }
-    .loader-text {
-      color: #00ffaa;
-      margin-top: 14px;
-      font-size: 14px;
-      letter-spacing: 2px;
-      font-weight: 600;
-    }
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(0,255,170,0.4)); }
-      50% { transform: scale(1.06); filter: drop-shadow(0 0 18px rgba(0,255,170,0.8)); }
-    }
-    /* Floating Button Lacak Surat */
-    #btn-lacak-float {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 1000;
-      background: rgba(21, 27, 38, 0.92);
-      color: #00ffaa;
-      border: 1px solid #00ffaa;
-      border-radius: 50px;
-      padding: 10px 18px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(0, 255, 170, 0.25);
-      backdrop-filter: blur(8px);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    #btn-lacak-float:hover {
-      background: #00ffaa;
-      color: #0b0f19;
-      transform: translateY(-2px);
-    }
-    /* Modal Lacak Surat */
-    #modal-lacak {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 15, 25, 0.8);
-      backdrop-filter: blur(6px);
-      z-index: 10000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    #modal-lacak.show { display: flex; }
-    .modal-card {
-      background: #151b26;
-      border: 1px solid rgba(0, 255, 170, 0.25);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 460px;
-      padding: 20px;
-      color: #e6edf3;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .modal-header h3 { margin: 0; font-size: 16px; color: #00ffaa; }
-    .btn-close-modal {
-      background: transparent;
-      border: none;
-      color: #8b949e;
-      font-size: 20px;
-      cursor: pointer;
-    }
-    .search-group {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .search-group input {
-      flex: 1;
-      background: #0b0f19;
-      border: 1px solid #30363d;
-      border-radius: 8px;
-      padding: 10px 12px;
-      color: #e6edf3;
-      font-size: 13px;
-      outline: none;
-    }
-    .search-group input:focus { border-color: #00ffaa; }
-    .btn-primary-neon {
-      background: #00ffaa;
-      color: #0b0f19;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .btn-print-doc {
-      width: 100%;
-      margin-top: 12px;
-      background: rgba(0, 255, 170, 0.12);
-      color: #00ffaa;
-      border: 1px solid #00ffaa;
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-    .btn-print-doc:hover {
-      background: #00ffaa;
-      color: #0b0f19;
-    }
-    .hasil-box {
-      background: #0b0f19;
-      border: 1px solid #30363d;
-      border-radius: 10px;
-      padding: 14px;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-    .badge-status {
-      display: inline-block;
-      padding: 3px 10px;
+      margin-bottom: 16px;
       border-radius: 20px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
+      filter: drop-shadow(0 0 18px rgba(0, 255, 170, 0.35));
+      animation: pulseLogo 1.8s ease-in-out infinite;
     }
-    .st-pending { background: rgba(255, 193, 7, 0.18); color: #ffc107; }
-    .st-proses { background: rgba(13, 110, 253, 0.18); color: #6ea8fe; }
-    .st-selesai { background: rgba(0, 255, 170, 0.18); color: #00ffaa; }
-    .st-ditolak { background: rgba(220, 53, 69, 0.18); color: #ff6b6b; }
-    .skeleton {
-      height: 14px;
-      background: linear-gradient(90deg, #1f2937 25%, #374151 50%, #1f2937 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.2s infinite;
-      border-radius: 4px;
-      margin-bottom: 8px;
-    }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-  </style>
-</head>
-<body>
-
-  <div id="loader-overlay">
-    <img src="logo.png" alt="WARGA_NET" class="loader-logo" onerror="this.style.display='none'">
-    <div class="loader-text">MEMUAT WARGA_NET...</div>
-  </div>
-
-  <iframe
-    id="app-frame"
-    src="https://script.google.com/macros/s/AKfycbyMdWNSaTc5SAs8lXqOfoydsRJjoL-nmlk6hmlf1t241FmGaqTT0NkDaB_1xPf9vlqxwA/exec"
-    allow="camera; microphone; geolocation; clipboard-read; clipboard-write"
-    onload="hideLoader()">
-  </iframe>
-
-  <button id="btn-lacak-float" onclick="bukaModalLacak()">Lacak &amp; Cetak Surat</button>
-
-  <div id="modal-lacak">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>Lacak Status &amp; Cetak Surat</h3>
-        <button class="btn-close-modal" onclick="tutupModalLacak()">&times;</button>
-      </div>
-      <form onsubmit="event.preventDefault(); cariStatusSurat();">
-        <div class="search-group">
-          <input type="text" id="input-lacak-surat" placeholder="No. Reg (SRT-0001) atau NIK..." required>
-          <button type="submit" class="btn-primary-neon">Lacak</button>
-        </div>
-      </form>
-      <div id="hasil-lacak-container"></div>
-    </div>
-  </div>
-
-  <script>
-    var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyMdWNSaTc5SAs8lXqOfoydsRJjoL-nmlk6hmlf1t241FmGaqTT0NkDaB_1xPf9vlqxwA/exec';
-    var dataSuratTerakhir = null;
-    var debounceTimer = null;
-
-    function hideLoader() {
-      var el = document.getElementById('loader-overlay');
-      if (el) el.classList.add('hidden');
-    }
-    setTimeout(hideLoader, 5000);
-
-    function bukaModalLacak() {
-      document.getElementById('modal-lacak').classList.add('show');
-    }
-
-    function tutupModalLacak() {
-      document.getElementById('modal-lacak').classList.remove('show');
-    }
-
-    function getBadgeClass(status) {
-      var s = String(status || '').toLowerCase();
-      if (s.indexOf('selesai') !== -1) return 'st-selesai';
-      if (s.indexOf('proses') !== -1) return 'st-proses';
-      if (s.indexOf('tolak') !== -1) return 'st-ditolak';
-      return 'st-pending';
-    }
-
-    function cariStatusSurat() {
-      var inputEl = document.getElementById('input-lacak-surat');
-      var query = String(inputEl.value || '').trim();
-      var container = document.getElementById('hasil-lacak-container');
-      if (!query) return;
-
-      container.innerHTML = '<div class="hasil-box"><div class="skeleton"></div><div class="skeleton" style="width:70%;"></div><div class="skeleton" style="width:50%;"></div></div>';
-
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        google.script.run
-          .withSuccessHandler(renderHasilSurat)
-          .withFailureHandler(renderErrorSurat)
-          .lacakStatusSurat(query);
-      } else {
-        fetch(GAS_API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'lacakStatusSurat', args: [query] })
-        })
-        .then(function(res) { return res.json(); })
-        .then(renderHasilSurat)
-        .catch(renderErrorSurat);
+    @keyframes pulseLogo {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 12px rgba(0, 255, 170, 0.25));
+      }
+      50% {
+        transform: scale(1.06);
+        filter: drop-shadow(0 0 24px rgba(0, 255, 170, 0.55));
       }
     }
+.loader-text {
+color: #e2e8f0;
+font-size: 15px;
+@@ -70,7 +91,8 @@
 
-    function renderHasilSurat(res) {
-      var container = document.getElementById('hasil-lacak-container');
-      if (!res || !res.success || !res.data || res.data.length === 0) {
-        dataSuratTerakhir = null;
-        container.innerHTML = '<div class="hasil-box" style="color:#8b949e;text-align:center;">Data pengajuan surat tidak ditemukan. Pastikan Nomor Registrasi atau NIK sudah benar.</div>';
-        return;
-      }
-
-      var item = res.data[0];
-      dataSuratTerakhir = item;
-      var badgeClass = getBadgeClass(item.status);
-
-      var html = '';
-      html += '<div class="hasil-box">';
-      html += '  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">';
-      html += '    <strong style="color:#00ffaa;">' + escapeHtml(item.idSurat || '-') + '</strong>';
-      html += '    <span class="badge-status ' + badgeClass + '">' + escapeHtml(item.status || 'Menunggu') + '</span>';
-      html += '  </div>';
-      html += '  <div><strong>Tanggal:</strong> ' + escapeHtml(item.tanggal || '-') + '</div>';
-      html += '  <div><strong>Pemohon:</strong> ' + escapeHtml(item.nama || '-') + '</div>';
-      html += '  <div><strong>Jenis Surat:</strong> ' + escapeHtml(item.jenisSurat || '-') + '</div>';
-      html += '  <div><strong>Keperluan:</strong> ' + escapeHtml(item.keperluan || '-') + '</div>';
-      html += '  <div><strong>Catatan Pengurus:</strong> ' + escapeHtml(item.catatan || '-') + '</div>';
-      html += '  <button type="button" class="btn-print-doc" onclick="cetakBuktiSurat()">Cetak Dokumen Pengajuan</button>';
-      html += '</div>';
-
-      container.innerHTML = html;
-    }
-
-    function renderErrorSurat(err) {
-      var container = document.getElementById('hasil-lacak-container');
-      container.innerHTML = '<div class="hasil-box" style="color:#ff6b6b;">Gagal memuat data status surat. Silakan coba lagi.</div>';
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function cetakBuktiSurat() {
-      if (!dataSuratTerakhir) return;
-      var d = dataSuratTerakhir;
-      var win = window.open('', '_blank', 'width=800,height=650');
-      if (!win) return;
-
-      var qrPayload = 'WARGA_NET|' + String(d.idSurat || '-') + '|' + String(d.status || 'Menunggu');
-      var qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=' + encodeURIComponent(qrPayload);
-
-      var docHtml = '';
-      docHtml += '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">';
-      docHtml += '<title>Bukti Pengajuan Surat - ' + escapeHtml(d.idSurat || '') + '</title>';
-      docHtml += '<style>';
-      docHtml += 'body{font-family:Times New Roman,serif;color:#111;padding:32px;max-width:720px;margin:0 auto;line-height:1.6;}';
-      docHtml += '.kop{text-align:center;border-bottom:3px double #111;padding-bottom:10px;margin-bottom:24px;}';
-      docHtml += '.kop h2{margin:0;font-size:18px;letter-spacing:1px;}';
-      docHtml += '.kop p{margin:4px 0 0;font-size:13px;}';
-      docHtml += '.judul{text-align:center;font-weight:bold;text-decoration:underline;font-size:15px;margin-bottom:18px;}';
-      docHtml += 'table{width:100%;border-collapse:collapse;margin-bottom:24px;font-size:14px;}';
-      docHtml += 'td{padding:8px 6px;vertical-align:top;border-bottom:1px solid #ddd;}';
-      docHtml += 'td.label{width:34%;font-weight:bold;}';
-      docHtml += '.ttd{width:100%;margin-top:36px;display:flex;justify-content:space-between;text-align:center;font-size:14px;}';
-      docHtml += '.ttd-box{width:42%;}';
-      docHtml += '.ruang-ttd{height:70px;}';
-      docHtml += '.qr-wrap{margin-top:28px;display:flex;justify-content:flex-end;align-items:center;gap:12px;}';
-      docHtml += '.qr-info{text-align:right;font-size:11px;color:#444;line-height:1.4;}';
-      docHtml += '.qr-box{border:1px solid #ccc;padding:4px;background:#fff;}';
-      docHtml += '@media print{.no-print{display:none;}}';
-      docHtml += '</style></head><body>';
-      docHtml += '<div class="kop"><h2>PENGURUS RT / RW WARGA_NET</h2><p>Bukti Resmi Pengajuan Permohonan Surat Warga</p></div>';
-      docHtml += '<div class="judul">TANDA BUKTI PENGAJUAN SURAT</div>';
-      docHtml += '<table>';
-      docHtml += '<tr><td class="label">Nomor Registrasi</td><td>: ' + escapeHtml(d.idSurat || '-') + '</td></tr>';
-      docHtml += '<tr><td class="label">Tanggal Pengajuan</td><td>: ' + escapeHtml(d.tanggal || '-') + '</td></tr>';
-      docHtml += '<tr><td class="label">Nama Pemohon</td><td>: ' + escapeHtml(d.nama || '-') + '</td></tr>';
-      docHtml += '<tr><td class="label">Jenis Surat</td><td>: ' + escapeHtml(d.jenisSurat || '-') + '</td></tr>';
-      docHtml += '<tr><td class="label">Keperluan</td><td>: ' + escapeHtml(d.keperluan || '-') + '</td></tr>';
-      docHtml += '<tr><td class="label">Status Terkini</td><td>: <strong>' + escapeHtml(d.status || 'Menunggu') + '</strong></td></tr>';
-      docHtml += '<tr><td class="label">Catatan Pengurus</td><td>: ' + escapeHtml(d.catatan || '-') + '</td></tr>';
-      docHtml += '</table>';
-      docHtml += '<div class="ttd">';
-      docHtml += '<div class="ttd-box"><p>Pemohon,</p><div class="ruang-ttd"></div><p><u>' + escapeHtml(d.nama || 'Warga') + '</u></p></div>';
-      docHtml += '<div class="ttd-box"><p>Pengurus RT / RW,</p><div class="ruang-ttd"></div><p><u>( .............................. )</u></p></div>';
-      docHtml += '</div>';
-      docHtml += '<div class="qr-wrap">';
-      docHtml += '  <div class="qr-info"><strong>Pindai untuk Verifikasi</strong><br>No. Reg: ' + escapeHtml(d.idSurat || '-') + '<br>Dokumen Sah WARGA_NET</div>';
-      docHtml += '  <div class="qr-box"><img src="' + qrUrl + '" alt="QR Code ' + escapeHtml(d.idSurat || '') + '" width="88" height="88"></div>';
-      docHtml += '</div>';
-      docHtml += '<script>window.onload=function(){window.print();};<\/script>';
-      docHtml += '</body></html>';
-
-      win.document.open();
-      win.document.write(docHtml);
-      win.document.close();
-    }
-  </script>
-</body>
-</html>
+<!-- Loading Overlay -->
+<div id="loader">
+    <div class="spinner"></div>
+    <img src="logo.png" alt="WARGA_NET" class="loader-logo" onerror="this.style.display='none'; document.getElementById('fallbackSpinner').style.display='block';">
+    <div id="fallbackSpinner" class="spinner" style="display: none;"></div>
+<div class="loader-text">WARGA_NET</div>
+<div class="loader-sub">Memuat portal warga...</div>
+</div>
