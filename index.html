@@ -1,17 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <title>"WARGA_NET"</title> 
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>WARGA_NET</title>
+  <meta name="theme-color" content="#0d1117">
   <style>
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      overflow: hidden; /* Biar ga ada scrollbar */
-      background-color: #0d1117; /* Warna background gelap biar pas loading ga silau */
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0d1117;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    /* Custom Loading Screen sebelum iframe selesai dimuat */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background-color: #0d1117;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid rgba(0, 255, 170, 0.15);
+      border-top-color: #00ffaa;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 14px;
+    }
+    .loader-text {
+      color: #e2e8f0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .loader-sub {
+      color: #94a3b8;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
     iframe {
       border: none;
@@ -23,7 +68,32 @@
 </head>
 <body>
 
-  <iframe src="https://script.google.com/macros/s/AKfycbyMdWNSaTc5SAs8lXqOfoydsRJjoL-nmlk6hmlf1t241FmGaqTT0NkDaB_1xPf9vlqxwA/exec"></iframe>
+  <!-- Loading Overlay -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <div class="loader-text">WARGA_NET</div>
+    <div class="loader-sub">Memuat portal warga...</div>
+  </div>
+
+  <!-- Iframe Wrapper Google Apps Script -->
+  <iframe
+    id="appFrame"
+    src="https://script.google.com/macros/s/AKfycbyMdWNSaTc5SAs8lXqOfoydsRJjoL-nmlk6hmlf1t241FmGaqTT0NkDaB_1xPf9vlqxwA/exec"
+    allow="camera; microphone; geolocation; clipboard-read; clipboard-write"
+    allowfullscreen
+    onload="hideLoader()">
+  </iframe>
+
+  <script>
+    function hideLoader() {
+      var loader = document.getElementById('loader');
+      if (loader) {
+        loader.classList.add('hidden');
+      }
+    }
+    // Fallback jika event onload terlambat dipicu di beberapa browser HP
+    setTimeout(hideLoader, 8000);
+  </script>
 
 </body>
 </html>
