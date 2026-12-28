@@ -85,6 +85,181 @@
       height: 100vh;
       display: block;
     }
+    /* Tombol Floating Lacak Status Surat */
+    .fab-track {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 1000;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #00ffaa, #00c4ff);
+      color: #0b0f19;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 255, 170, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .fab-track:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 255, 170, 0.5);
+    }
+    .fab-track:active {
+      transform: scale(0.97);
+    }
+    /* Modal Glassmorphism Lacak Status Surat */
+    .track-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 15, 25, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .track-overlay.open {
+      display: flex;
+    }
+    .track-modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #151b26;
+      border: 1px solid rgba(0, 255, 170, 0.22);
+      border-radius: 18px;
+      padding: 22px;
+      color: #e2e8f0;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .track-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .track-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #00ffaa;
+    }
+    .track-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #e2e8f0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.2s ease;
+    }
+    .track-close:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .track-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .track-input {
+      flex: 1;
+      background: #0b0f19;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: #f8fafc;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .track-input:focus {
+      border-color: #00ffaa;
+      box-shadow: 0 0 0 3px rgba(0, 255, 170, 0.18);
+    }
+    .track-btn {
+      background: #00ffaa;
+      color: #0b0f19;
+      border: none;
+      border-radius: 12px;
+      padding: 0 18px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+    .track-btn:hover {
+      opacity: 0.9;
+    }
+    .track-history {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .history-chip {
+      background: rgba(0, 255, 170, 0.1);
+      border: 1px solid rgba(0, 255, 170, 0.28);
+      color: #00ffaa;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .status-card {
+      background: #0b0f19;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .status-id {
+      font-weight: 700;
+      font-size: 13px;
+      color: #f8fafc;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-pending { background: rgba(250, 204, 21, 0.18); color: #facc15; }
+    .badge-process { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
+    .badge-done { background: rgba(0, 255, 170, 0.18); color: #00ffaa; }
+    .badge-reject { background: rgba(248, 113, 113, 0.18); color: #f87171; }
+    .status-meta {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .skeleton {
+      height: 76px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #1b2434 25%, #243044 50%, #1b2434 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+      margin-bottom: 10px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
   </style>
 </head>
 <body>
@@ -106,7 +281,34 @@
     onload="hideLoader()">
   </iframe>
 
+  <!-- Tombol Cepat Lacak Status Pengajuan Surat -->
+  <button type="button" class="fab-track" onclick="openTrackModal()">
+    <span>🔍</span>
+    <span>Lacak Surat</span>
+  </button>
+
+  <!-- Modal Lacak Status Pengajuan Surat -->
+  <div id="trackOverlay" class="track-overlay" onclick="if (event.target === this) closeTrackModal();">
+    <div class="track-modal">
+      <div class="track-header">
+        <div class="track-title">Lacak Status Pengajuan Surat</div>
+        <button type="button" class="track-close" onclick="closeTrackModal()">✕</button>
+      </div>
+      <form class="track-form" onsubmit="event.preventDefault(); handleLacakSurat();">
+        <input id="trackQuery" type="text" class="track-input" placeholder="No. Registrasi (SRT-...) / NIK / Nama" oninput="debouncedPreviewHistory()">
+        <button type="submit" class="track-btn">Cari</button>
+      </form>
+      <div id="trackHistory" class="track-history"></div>
+      <div id="trackResult"></div>
+    </div>
+  </div>
+
   <script>
+    // URL Web App Google Apps Script untuk API POST JSON (Lacak Surat & Cache)
+    var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyMdWNSaTc5SAs8lXqOfoydsRJjoL-nmlk6hmlf1t241FmGaqTT0NkDaB_1xPf9vlqxwA/exec';
+    var TRACK_HISTORY_KEY = 'warganet_surat_history';
+    var debounceTimer = null;
+
     function hideLoader() {
       var loader = document.getElementById('loader');
       if (loader) {
@@ -115,6 +317,167 @@
     }
     // Fallback jika event onload terlambat dipicu di beberapa browser HP
     setTimeout(hideLoader, 8000);
+
+    function openTrackModal() {
+      var overlay = document.getElementById('trackOverlay');
+      if (overlay) {
+        overlay.classList.add('open');
+        renderTrackHistory();
+        var input = document.getElementById('trackQuery');
+        if (input) input.focus();
+      }
+    }
+
+    function closeTrackModal() {
+      var overlay = document.getElementById('trackOverlay');
+      if (overlay) {
+        overlay.classList.remove('open');
+      }
+    }
+
+    function debouncedPreviewHistory() {
+      if (debounceTimer) clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(function() {
+        var val = document.getElementById('trackQuery').value.trim();
+        if (val.length >= 10 && val.indexOf('SRT-') === 0) {
+          handleLacakSurat();
+        }
+      }, 450);
+    }
+
+    function saveToHistory(queryStr) {
+      try {
+        var raw = localStorage.getItem(TRACK_HISTORY_KEY);
+        var list = raw ? JSON.parse(raw) : [];
+        if (list.indexOf(queryStr) === -1) {
+          list.unshift(queryStr);
+          if (list.length > 5) list = list.slice(0, 5);
+          localStorage.setItem(TRACK_HISTORY_KEY, JSON.stringify(list));
+        }
+      } catch (e) {}
+    }
+
+    function renderTrackHistory() {
+      var container = document.getElementById('trackHistory');
+      if (!container) return;
+      try {
+        var raw = localStorage.getItem(TRACK_HISTORY_KEY);
+        var list = raw ? JSON.parse(raw) : [];
+        var htmlParts = [];
+        for (var i = 0; i < list.length; i++) {
+          var item = String(list[i]).replace(/'/g, '');
+          htmlParts.push('<button type="button" class="history-chip" onclick="useHistory(\'' + item + '\')">' + item + '</button>');
+        }
+        container.innerHTML = htmlParts.join('');
+      } catch (e) {
+        container.innerHTML = '';
+      }
+    }
+
+    function useHistory(val) {
+      var input = document.getElementById('trackQuery');
+      if (input) {
+        input.value = val;
+        handleLacakSurat();
+      }
+    }
+
+    function getStatusBadgeClass(statusText) {
+      var s = String(statusText || '').toLowerCase();
+      if (s.indexOf('selesai') !== -1 || s.indexOf('disetujui') !== -1) return 'badge-done';
+      if (s.indexOf('proses') !== -1) return 'badge-process';
+      if (s.indexOf('tolak') !== -1) return 'badge-reject';
+      return 'badge-pending';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function handleLacakSurat() {
+      var inputEl = document.getElementById('trackQuery');
+      var resultEl = document.getElementById('trackResult');
+      var query = inputEl ? inputEl.value.trim() : '';
+
+      if (query.length < 3) {
+        resultEl.innerHTML = '<div class="status-card"><div class="status-meta">Masukkan minimal 3 karakter (Nomor Registrasi SRT-..., NIK, atau Nama).</div></div>';
+        return;
+      }
+
+      // Skeleton loading ringan
+      resultEl.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
+
+      // Safe check jika dijalankan di lingkungan Apps Script langsung
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(function(res) {
+            renderSuratResults(res, query);
+          })
+          .withFailureHandler(function(err) {
+            resultEl.innerHTML = '<div class="status-card"><div class="status-meta">Gagal menghubungi server: ' + escapeHtml(err.message || err) + '</div></div>';
+          })
+          .lacakStatusSurat(query);
+        return;
+      }
+
+      // Komunikasi API Fetch ke Google Apps Script (untuk GitHub Pages)
+      fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'lacakStatusSurat', args: [query] })
+      })
+      .then(function(resp) { return resp.json(); })
+      .then(function(json) {
+        if (json.status === 'success') {
+          renderSuratResults(json.data, query);
+        } else {
+          resultEl.innerHTML = '<div class="status-card"><div class="status-meta">' + escapeHtml(json.message || 'Terjadi kesalahan.') + '</div></div>';
+        }
+      })
+      .catch(function() {
+        resultEl.innerHTML = '<div class="status-card"><div class="status-meta">Koneksi gagal. Pastikan Web App Google Apps Script sudah di-deploy ulang dengan akses "Anyone".</div></div>';
+      });
+    }
+
+    function renderSuratResults(res, query) {
+      var resultEl = document.getElementById('trackResult');
+      if (!res || !res.found || !res.data || res.data.length === 0) {
+        resultEl.innerHTML = '<div class="status-card"><div class="status-meta">' + escapeHtml((res && res.message) || 'Pengajuan surat tidak ditemukan.') + '</div></div>';
+        return;
+      }
+
+      saveToHistory(query);
+      renderTrackHistory();
+
+      var parts = [];
+      for (var i = 0; i < res.data.length; i++) {
+        var row = res.data[i];
+        var badgeClass = getStatusBadgeClass(row.status);
+        parts.push('<div class="status-card">');
+        parts.push('<div class="status-row">');
+        parts.push('<span class="status-id">' + escapeHtml(row.id) + '</span>');
+        parts.push('<span class="badge ' + badgeClass + '">' + escapeHtml(row.status) + '</span>');
+        parts.push('</div>');
+        parts.push('<div class="status-meta">');
+        parts.push('<div><strong>Pemohon:</strong> ' + escapeHtml(row.nama) + '</div>');
+        parts.push('<div><strong>Jenis:</strong> ' + escapeHtml(row.jenisSurat) + '</div>');
+        parts.push('<div><strong>Tanggal:</strong> ' + escapeHtml(row.tanggal) + '</div>');
+        if (row.noSurat) {
+          parts.push('<div><strong>No. Surat:</strong> ' + escapeHtml(row.noSurat) + '</div>');
+        }
+        if (row.catatan) {
+          parts.push('<div><strong>Catatan Pengurus:</strong> ' + escapeHtml(row.catatan) + '</div>');
+        }
+        parts.push('</div>');
+        parts.push('</div>');
+      }
+      resultEl.innerHTML = parts.join('');
+    }
   </script>
 
 </body>
